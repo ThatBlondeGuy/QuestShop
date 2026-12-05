@@ -8,3 +8,6 @@ ignore:
   - tests
   - media
   - build.py
+
+required-dependencies:
+  - auctionator

@@ -1,0 +1,71 @@
+name: Bug report
+description: Something in QuestShop is wrong or throws an error
+labels: ["bug", "needs-triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: QuestShop version
+      description: Shown in the game's AddOns list.
+      placeholder: 1.5.0
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1. Open the auction house
+        2. Press Update list
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Game client language
+      options:
+        - English
+        - German
+        - French
+        - Spanish
+        - Portuguese
+        - Russian
+        - Korean
+        - Chinese (Simplified)
+        - Chinese (Traditional)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: questiedb
+    attributes:
+      label: Is QuestieDB installed?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: auctionator
+    attributes:
+      label: Auctionator version
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text
+      description: Paste any Lua error, for example from BugSack. Leave empty if there is none.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Cover any character names you would rather not share.

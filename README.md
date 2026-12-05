@@ -47,8 +47,7 @@ The red cross removes a row until the next update.
 
 ## Problems
 
-Open an issue on this repository. Include the add-on version, your client language and
-any error text.
+Open an issue on this repository; the bug report form asks for what is needed to look into it.
 
 ## Development
 

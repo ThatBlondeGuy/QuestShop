@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#33466b"/><stop offset="1" stop-color="#121a2b"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f0a818"/>
+    </linearGradient>
+    <linearGradient id="wicker" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c58b4a"/><stop offset="1" stop-color="#7d4f24"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <!-- basket handle, rim and body -->
+  <path d="M88 232 C92 66 308 66 312 232" fill="none" stroke="#c58b4a" stroke-width="20" stroke-linecap="round"/>
+  <!-- quest mark -->
+  <g transform="translate(0 -14)" fill="url(#gold)" stroke="#3a2400" stroke-width="9" stroke-linejoin="round">
+    <path d="M170 38 Q200 24 230 38 L216 168 Q200 182 184 168 Z"/>
+    <circle cx="200" cy="208" r="25"/>
+  </g>
+  <path d="M70 248 L330 248 L296 352 Q292 366 276 366 L124 366 Q108 366 104 352 Z" fill="url(#wicker)" stroke="#2c1806" stroke-width="9" stroke-linejoin="round"/>
+  <g stroke="#2c1806" stroke-width="8" stroke-linecap="round" opacity="0.65">
+    <path d="M130 272 L142 344 M177 272 L181 344 M223 272 L219 344 M270 272 L258 344"/>
+  </g>
+  <rect x="52" y="226" width="296" height="38" rx="17" fill="#d9a15c" stroke="#2c1806" stroke-width="9"/>
+</svg>

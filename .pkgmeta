@@ -11,3 +11,5 @@ ignore:
 
 required-dependencies:
   - auctionator
+optional-dependencies:
+  - questiedb

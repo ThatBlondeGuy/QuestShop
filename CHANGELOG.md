@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+
+- Characters are saved under their full name. Before, two characters with the same first
+  name overwrote each other's list. Saved lists carry over at the next login.
+
 ## 1.5.0
 
 First public release.

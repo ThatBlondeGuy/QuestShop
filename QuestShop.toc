@@ -1,9 +1,10 @@
 ## Interface: 16001
 ## Title: QuestShop
 ## Notes: Quest item shopping list for Auctionator with estimated cost. /qshop or the minimap button
-## Version: 1.5.0
+## Version: 1.5.1
 ## Author: ThatBlondeGuy
 ## X-License: MIT
+## X-Curse-Project-ID: 1854550
 ## Dependencies: Auctionator
 ## OptionalDeps: QuestieDB
 ## SavedVariables: QuestShopDB

@@ -17,7 +17,7 @@ local npc={[100]={name="Zed",subName="Trade Supplies",zoneID=1,friendlyToFaction
 LibQuestieDB={Quest={Get=function(q) if q==1 then return {[3]={{10},{11},{15},{16},{17}}} end return {[3]={{10},{13},{18},{14},{19}}} end},
  Item={Get=function(i,k) if k=="name" then return ids[i] end return sellers[i] end},Npc={Get=function(n,k) return npc[n][k] end}}
 function UnitFactionGroup() return "Alliance" end
-who="Alpha" function UnitName() return who end function GetRealmName() return "Realm" end function UnitClass() return "Hunter","HUNTER" end
+who="Alpha" function UnitName() return who,surname end function GetRealmName() return "Realm" end function UnitClass() return "Hunter","HUNTER" end
 RAID_CLASS_COLORS={HUNTER={colorStr="ffaad372"}}
 function GetRealZoneText() return "Zone2" end
 C_Map={GetAreaInfo=function(a) return "Zone"..a end}
@@ -171,4 +171,19 @@ QuestShopDB.listOwner=nil button.OnClick(nil,"LeftButton") button.OnClick(nil,"L
 -- a Chinese client's full-width colon is read the same way
 LibQuestieDB=qdb log={{questID=1,title="A"}} obj[1]={{type="item",text="Linen Cloth\239\188\1540/10",numRequired=10,numFulfilled=0}}
 who="Wide" handler() button.OnClick(nil,"RightButton") assert(QuestShopDB.chars["Wide-Realm"].last.items[1].name=="Linen Cloth" and QuestShopDB.chars["Wide-Realm"].last.unread==0)
+-- 1.5.0 keyed by first name: the list follows the character to its full name
+local function entry(class,need) return {name="Ann",realm="Realm",class=class,last={items={{name="Linen Cloth",id=10,need=need,quests="A"}},time=NOW}} end
+QuestShopDB.chars={["Ann-Realm"]=entry("HUNTER",4),["Bob-Realm"]=entry("MAGE",9)} QuestShopDB.listOwner="Ann-Realm" QuestShopCharDB=nil
+who,surname="Ann","Stone" handler()
+local moved=QuestShopDB.chars["Ann Stone-Realm"] assert(moved and moved.last.items[1].need==4 and moved.name=="Ann Stone" and not QuestShopDB.chars["Ann-Realm"],"list moves")
+assert(QuestShopDB.listOwner=="Ann Stone-Realm","Auctionator list keeps its owner") assert(QuestShopDB.chars["Bob-Realm"],"others wait for their own login")
+button.OnClick(nil,"LeftButton") d:GenerateMenu() assert(d.radios[1].label:find("Ann Stone",1,true) and d.radios[1].label:find("1 to buy",1,true),d.radios[1].label) button.OnClick(nil,"LeftButton")
+-- a namesake of another class leaves the old list for its owner
+QuestShopDB.chars["Cat-Realm"]=entry("MAGE",2) who,surname="Cat","Reed" handler() assert(QuestShopDB.chars["Cat-Realm"] and not QuestShopDB.chars["Cat Reed-Realm"],"not ours")
+-- a list already under the full name is not overwritten, and the stale one goes
+QuestShopDB.chars["Ann-Realm"]=entry("HUNTER",8) who,surname="Ann","Stone" handler() assert(QuestShopDB.chars["Ann Stone-Realm"].last.items[1].need==4 and not QuestShopDB.chars["Ann-Realm"],"new wins")
+local later=entry("HUNTER",6) later.last.time=NOW+60 QuestShopDB.chars["Ann-Realm"]=later handler() assert(QuestShopDB.chars["Ann Stone-Realm"].last.items[1].need==6 and not QuestShopDB.chars["Ann-Realm"],"a newer old-key list is taken")
+-- an update saves under the full name
+button.OnClick(nil,"RightButton") assert(QuestShopDB.chars["Ann Stone-Realm"].name=="Ann Stone" and not QuestShopDB.chars["Ann-Realm"])
+surname=nil
 print_("PASS")

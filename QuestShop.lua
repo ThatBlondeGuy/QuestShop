@@ -35,15 +35,25 @@ local function saved()
   return char and char.last
 end
 
+-- Forever names are a first name and a surname, and UnitName gives the surname where
+-- other clients give the realm. First names are shared, so a key needs both.
+local function fullName()
+  local first, surname = UnitName("player")
+  if type(surname) == "string" and surname ~= "" and not first:find(" ", 1, true) then
+    return first .. " " .. surname, first
+  end
+  return first, first
+end
+
 local function store(last)
   local _, class = UnitClass("player")
-  QuestShopDB.chars[me] = { name = UnitName("player"), realm = GetRealmName(), class = class, last = last }
+  QuestShopDB.chars[me] = { name = (fullName()), realm = GetRealmName(), class = class, last = last }
 end
 
 -- Only this character can be missing from the saved ones.
 local function charName(key)
   local char = QuestShopDB.chars[key]
-  if not char then return UnitName("player") end
+  if not char then return (fullName()) end
   if char.realm ~= GetRealmName() then return char.name .. " (" .. char.realm .. ")" end
   return char.name
 end
@@ -818,8 +828,24 @@ local function onLogin()
   QuestShopDB = QuestShopDB or {}
   QuestShopDB.minimap = QuestShopDB.minimap or {}
   QuestShopDB.chars = QuestShopDB.chars or {}
-  me = UnitName("player") .. "-" .. GetRealmName()
+  local name, first = fullName()
+  me = name .. "-" .. GetRealmName()
   viewing = me
+  -- Up to 1.5.0 the key was the first name alone. Take that list over, unless its class
+  -- shows it belongs to another character with the same first name.
+  local was = first .. "-" .. GetRealmName()
+  local entry = was ~= me and QuestShopDB.chars[was]
+  if entry and entry.class == select(2, UnitClass("player")) then
+    local function made(e) return e and e.last and e.last.time or 0 end
+    local have = QuestShopDB.chars[me]
+    -- The old key can be the newer one, after going back to 1.5.0 for a while.
+    if not have or made(entry) > made(have) then
+      entry.name = name
+      QuestShopDB.chars[me] = entry
+    end
+    QuestShopDB.chars[was] = nil
+    if QuestShopDB.listOwner == was then QuestShopDB.listOwner = me end
+  end
   -- Up to 1.3 each character kept its own list; move it where the others can see it.
   if QuestShopCharDB and QuestShopCharDB.last then
     local old, have = QuestShopCharDB.last, saved()
